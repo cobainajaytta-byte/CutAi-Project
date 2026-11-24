@@ -17,7 +17,7 @@ jobs:
           java-version: 17
 
       - name: Extract ZIP
-        run: unzip -q CutAI-project.zip
+        run: unzip -oq CutAI-project.zip
 
       - name: Build APK
         working-directory: .
