@@ -9,23 +9,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
       - name: Extract ZIP
-        run: unzip -oq CutAI-project.zip
+        run: unzip -oq Kyoto.zip
 
-      - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+      - name: Grant execute permission
+        working-directory: Kyoto
+        run: chmod +x gradlew
 
-      - uses: actions/upload-artifact@v4
-        if: success()
+      - name: Build Debug APK
+        working-directory: Kyoto
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: CutAI-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: Kyoto-debug-apk
+          path: Kyoto/app/build/outputs/apk/debug/*.apk
